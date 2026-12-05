@@ -37,7 +37,7 @@
   --bg:#EBEDF0; --card:#FFFFFF; --ink:#15171C; --ink2:#5B606B; --ink3:#6E747E;
   --line:#E1E4E8; --line2:#CDD1D7; --fill:#F2F3F5;
   --red:#D7263D; --blue:#1F56D6; --yel:#F2B705; --grn:#1E9E55; --grnD:#13703C;
-  --up:#1E9E55; --down:#C2410C;
+  --up:#15171C; --down:#15171C;
   --blauw:var(--blue); --aqua:var(--grn); --aquaD:var(--grnD); --geel:#E0A800;
   --grid:#ECEEF1;
   --r:16px;
@@ -65,7 +65,7 @@ h1{font-family:var(--cond);font-size:46px;font-weight:800;line-height:.92;letter
 .hd .date{color:var(--ink2);font-size:14px;font-weight:600;padding-bottom:5px;white-space:nowrap}
 .sub{color:var(--ink2);font-size:14px;margin-top:6px}
 h2{font-family:var(--cond);font-size:24px;font-weight:700;letter-spacing:0;color:var(--ink);margin:26px 2px 10px;display:flex;align-items:baseline;gap:10px}
-h2 .mini{font-family:var(--sans);font-weight:600;color:var(--ink3);margin-left:auto;font-size:13px}
+h2 .mini{font-family:var(--sans);font-weight:600;color:var(--ink2);margin-left:auto;font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;min-width:0}
 .card.flat{}
 .row{display:flex;align-items:center;gap:10px;min-width:0}
@@ -79,11 +79,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn.acc{background:var(--ink);border-color:var(--ink);color:#fff;font-family:var(--cond);font-weight:800;font-size:19px;letter-spacing:.01em}
 .btn.wide{width:100%}
 .btn.ghost{background:transparent;border:1.5px dashed var(--line2);color:var(--ink2)}
-.btn.danger{color:#B3261E;background:#FCEDEE;border:1px solid #F4C9CE}
+.btn.danger{color:var(--ink2);background:transparent;border:1.5px solid var(--line2)}
+#sheet .btn.danger{color:#fff;background:#B3261E;border-color:#B3261E}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;font-size:12.5px;font-weight:600;
   background:var(--fill);color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.chip.up{color:#fff;background:var(--grnD)}
-.chip.down{color:#fff;background:var(--down)}
+.chip.up{color:#fff;background:var(--ink)}
+.chip.down{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .chip.pr{color:var(--yel);background:var(--ink);font-weight:700}
 .chip.up,.chip.down,.chip.set{font-family:var(--cond);font-size:15.5px;font-weight:700;padding:2px 8px}
 .cnum{font-family:var(--cond);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -159,7 +160,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .exname{font-family:var(--cond);font-size:24px;font-weight:700;line-height:1.1}
 .setting{position:relative;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--fill);padding:3px 8px;border-radius:6px;white-space:nowrap}
 .setting::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
-.prevline{font-size:13.5px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums}
+.exmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:5px}
+.setting.unset{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2)}
+.prevline{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .setrows{margin:10px -16px 0}
 .setrow{position:relative;overflow:hidden;border-top:1px solid #EEF0F2}
 .sr-main{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:60px;padding:0 16px;background:var(--card);transition:transform .22s cubic-bezier(.2,.8,.3,1);touch-action:pan-y}
@@ -177,13 +180,14 @@ input.in{background:var(--fill);border:1.5px solid transparent;border-radius:10p
 .fld input.in,.pwrap input.in{font-family:var(--cond);font-size:28px;font-weight:700;height:46px;padding:2px 2px 0;text-align:center;font-variant-numeric:tabular-nums}
 input.in:focus{outline:none;border-color:var(--ink);background:var(--card)}
 input.in::placeholder{color:#9EA3AB}
-.fld input.in::placeholder,.pwrap input.in::placeholder{color:#7A808A;font-weight:700}
-.setrow.done input.in{background:var(--card);border-color:#ECEEF1}
+.fld input.in::placeholder,.pwrap input.in::placeholder{color:#8A9099;font-family:var(--sans);font-weight:500;font-size:22px}
+.setrow.done .sr-main{background:color-mix(in srgb,var(--pc,#15171C) 7%,#fff)}
+.setrow.done input.in{background:#fff;border-color:transparent}
 .setrow.done input.in:focus{border-color:var(--ink)}
 .x{color:var(--ink3);flex:none;font-size:16px;font-weight:600}
 .pbadge{flex:none;font-size:12px;font-weight:700;color:var(--ink2);background:var(--fill);border-radius:6px;padding:2px 5px}
 .cmp{width:16px;text-align:center;font-size:12px;flex:none;font-weight:700}
-.cmp.up{color:var(--up)}.cmp.down{color:var(--down)}.cmp.flat{color:var(--ink3)}
+.cmp.up{color:var(--grnD)}.cmp.down{color:#B3261E}.cmp.flat{color:var(--ink3)}
 .pwrap{display:flex;align-items:center;gap:5px;flex:1}
 .pwrap .plbl{font-family:var(--cond);font-size:18px;font-weight:800;color:var(--ink2)}
 .pwrap input.in{font-size:24px;height:44px;background:var(--card)}
@@ -197,7 +201,8 @@ input.in::placeholder{color:#9EA3AB}
   width:min(calc(100% - 28px),452px);display:flex;border-radius:20px;padding:6px;
   background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,22,28,.12)}
 #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:14px;color:#6B707A;font-size:11.5px;font-weight:600;transition:color .15s,background .15s}
-#tabbar button.on{color:var(--ink);background:var(--fill);font-weight:700}
+#tabbar button.on{color:var(--ink);font-weight:700}
+#tabbar button.on svg{stroke-width:2.8}
 #tabbar svg{width:23px;height:23px}
 /* charts */
 .chart{width:100%;display:block}
@@ -288,6 +293,18 @@ const GRADS={ant:'g-ant',post:'g-post',legs:'g-legs',fb:'g-fb',white:'g-white'};
 const NAMEGRAD={'Anterior':'ant','Posterior':'post','Legs':'legs','Full Body':'fb'};
 const CARDIO_TYPES=['Loopband','Buiten hardlopen','Fiets','Stairmaster','Roeien','Zwemmen','Anders'];
 const HEAT=['#D5D8DE','#9EA4AE','#5C626D','#15171C'];
+const PLATE={ant:'#D7263D',post:'#1F56D6',legs:'#E0A800',fb:'#1E9E55',white:'#5B606B'};
+const TPLNAME={ant:'Anterior',post:'Posterior',legs:'Legs',fb:'Full body',white:'Overig'};
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);
+ return '#'+x.map((v,i)=>Math.round(y[i]+(v-y[i])*t).toString(16).padStart(2,'0')).join('');}
+/* welke workout traint een spiergroep het meest (laatste N dagen) */
+function groupGrads(days){
+ const cutoff=pD(todayISO());cutoff.setDate(cutoff.getDate()-(days-1));const acc={};
+ for(const ss of db.sessions){if(pD(ss.date)<cutoff)continue;const g=gradFor(ss);
+  for(const en of ss.entries){const ex=db.exercises[en.ex]||{};const n=en.sets.filter(s=>s.r>0).length;if(!n)continue;
+   const add=(grp,v)=>{(acc[grp]=acc[grp]||{})[g]=(acc[grp][g]||0)+v};
+   add(ex.group||'Overig',n);(ex.secondary||[]).forEach(x=>{if(x!==ex.group)add(x,n*0.5)});}}
+ const out={};for(const grp in acc)out[grp]=Object.entries(acc[grp]).sort((a,b)=>b[1]-a[1])[0][0];return out;}
 const nf1=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1});
 const nf0=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -449,7 +466,7 @@ function badge(score,extra){
  if(score==null)return '<span class="chip '+(extra||'')+'">eerste keer</span>';
  if(score>0.5)return '<span class="chip up '+(extra||'')+'">▲ '+pct(score)+'</span>';
  if(score<-0.5)return '<span class="chip down '+(extra||'')+'">▼ '+pct(score)+'</span>';
- return '<span class="chip '+(extra||'')+'">≈ '+pct(score)+'</span>';}
+ return '<span class="chip set '+(extra||'')+'">≈ '+pct(score)+'</span>';}
 const FLAME_PATH='M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z';
 function flameSvg(size,off){const gid='fg'+(gradSeq++);
  return '<svg class="flame'+(off?' off':'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#FF6B4A"/></linearGradient></defs><path d="'+FLAME_PATH+'" fill="'+(off?'rgba(14,20,48,.25)':'url(#'+gid+')')+'"/></svg>';}
@@ -501,7 +518,7 @@ function lineChart(rows,series,opts){
  const X=i=>rows.length===1?(pl+(W-pl-pr)/2):pl+(W-pl-pr)*i/(rows.length-1);
  const Y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
  let g='';ticks.forEach(t=>{const y=Y(t);g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>'+
-  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="10.5" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
+  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
  let paths='',dots='',area='';
  series.forEach((se,si)=>{
   const pts=[];rows.forEach((r,i)=>{if(r.v[si]!=null)pts.push([X(i),Y(r.v[si]),i])});
@@ -519,7 +536,7 @@ function lineChart(rows,series,opts){
  });
  let xl='';const li=rows.length-1;const mids=rows.length>4?[Math.round(li/2)]:[];
  [0,...mids,li].forEach(i=>{
-  xl+='<text x="'+X(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="'+(i===0?'start':i===li?'end':'middle')+'" font-family="Barlow,sans-serif" font-weight="600" font-size="10.5" fill="'+AXIS+'">'+esc(rows[i].label)+'</text>';});
+  xl+='<text x="'+X(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="'+(i===0?'start':i===li?'end':'middle')+'" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+esc(rows[i].label)+'</text>';});
  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+area+g+paths+dots+xl+'</svg>';}
 function barChart(rows,color,opts){
  opts=opts||{};const H=opts.h||130,W=360,pl=42,pr=12,pt=12,pb=22;
@@ -527,23 +544,25 @@ function barChart(rows,color,opts){
  const ticks=niceTicks(0,max*1.08,2);const top=ticks[ticks.length-1];
  const Y=v=>pt+(H-pt-pb)*(1-v/top);
  let g='';ticks.forEach(t=>{const y=Y(t);g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>'+
-  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="10.5" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
+  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
  const avail=(W-pl-pr)/rows.length;const bw=Math.min(24,Math.max(5,avail-3));
  let bars='';rows.forEach((r,i)=>{
   const x=pl+avail*i+(avail-bw)/2;const y=Y(r.v||0);const hb=H-pb-y;const rad=Math.min(4,bw/2,Math.max(hb,0.01));
-  if(r.v>0)bars+='<path d="M'+x.toFixed(1)+' '+(H-pb)+' L'+x.toFixed(1)+' '+(y+rad).toFixed(1)+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+rad).toFixed(1)+' '+y.toFixed(1)+' L'+(x+bw-rad).toFixed(1)+' '+y.toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+rad).toFixed(1)+' L'+(x+bw).toFixed(1)+' '+(H-pb)+' Z" fill="'+color+'" fill-opacity="'+(i===rows.length-1?1:0.28)+'"/>';
+  if(r.v>0&&r.parts){let y0=H-pb;r.parts.forEach(pt2=>{if(!(pt2.v>0))return;const hh=(H-pt-pb)*(pt2.v/top);
+   bars+='<rect x="'+x.toFixed(1)+'" y="'+(y0-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+pt2.c+'" fill-opacity="'+(i===rows.length-1?1:0.6)+'"/>';y0-=hh;});}
+  else if(r.v>0)bars+='<path d="M'+x.toFixed(1)+' '+(H-pb)+' L'+x.toFixed(1)+' '+(y+rad).toFixed(1)+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+rad).toFixed(1)+' '+y.toFixed(1)+' L'+(x+bw-rad).toFixed(1)+' '+y.toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+rad).toFixed(1)+' L'+(x+bw).toFixed(1)+' '+(H-pb)+' Z" fill="'+color+'" fill-opacity="'+(i===rows.length-1?1:(color==='#15171C'?0.28:0.5))+'"/>';
   else bars+='<line x1="'+x.toFixed(1)+'" y1="'+(H-pb-1)+'" x2="'+(x+bw).toFixed(1)+'" y2="'+(H-pb-1)+'" stroke="#D3D6DB" stroke-width="2"/>';
   bars+='<rect x="'+(pl+avail*i).toFixed(1)+'" y="'+pt+'" width="'+avail.toFixed(1)+'" height="'+(H-pt-pb)+'" fill="rgba(0,0,0,0)" data-tip="'+encodeURIComponent(r.label+': '+(opts.fmt?opts.fmt(r.v||0):nf0.format(r.v||0)))+'"/>';});
  let xl='';const li=rows.length-1;
  [0,rows.length>4?Math.round(li/2):null,li].forEach(i=>{if(i==null)return;
-  xl+='<text x="'+(pl+avail*i+avail/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="10.5" fill="'+AXIS+'">'+esc(rows[i].label)+'</text>';});
+  xl+='<text x="'+(pl+avail*i+avail/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+esc(rows[i].label)+'</text>';});
  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+bars+xl+'</svg>';}
 function legend(items){return '<div class="legend">'+items.map(i=>'<span><span class="ldot" style="background:'+i.c+'"></span>'+esc(i.n)+'</span>').join('')+'</div>';}
 /* ============ anatomy ============ */
-function heat(count,max){
+function heat(count,max,g){
  if(!count)return '#EEF0F2';
- const r=count/max;
- return r<=0.25?HEAT[0]:r<=0.5?HEAT[1]:r<=0.78?HEAT[2]:HEAT[3];}
+ const r=count/max;const t=r<=0.25?0.32:r<=0.5?0.55:r<=0.78?0.78:1;
+ return mixHex(PLATE[g]||PLATE.white,'#F2F3F5',t);}
 const SIL='M 59.5 27 L 63.8 27.5 C 64.3 32, 64.8 36, 66.5 38.5 C 71.5 40.5, 78 42, 82 45.5 C 87.5 49, 90 53, 90.5 57.5 C 92 64, 92.8 74, 93.6 84 C 94.5 93, 95.8 102, 96.8 110 C 97.8 115, 98.2 120, 96.6 124 C 94.5 127.5, 91.5 126.5, 90.5 122.5 C 89.5 117, 89 112, 88.6 108 C 87.2 100, 86 92, 84.6 84 C 83 76, 79.5 68, 77.2 61 C 75.6 64, 74.5 70, 74 76 C 73 84, 71.8 90, 71.5 96 C 71.5 103, 73.2 108, 74.2 114 C 74.8 120, 74.6 126, 74.6 132 C 75.2 142, 74.6 152, 72.9 162 C 71.9 170, 71 176, 70.5 180 C 71.6 186, 73.2 192, 73.2 198 C 73.2 206, 71 214, 69.3 220 C 68.7 224, 68.7 227, 69.7 229 C 72.2 231.5, 73.2 233, 71.2 234.5 L 63 234.5 C 61.3 233, 61.8 230, 62.2 227 C 62.6 220, 61.5 212, 61 204 C 60.5 196, 61.4 188, 61.9 182 C 61.9 177, 61 172, 61 166 C 60.6 156, 60.3 146, 60.4 138 C 60.2 134, 60 131, 59.8 128.5 L 59.5 128.5 Z';
 const F_MUS=[
  {g:'Borst',d:'M 60.3 48.5 C 66 47.5, 72 47.5, 76 50 C 79 52, 79.5 56.5, 78.5 60 C 77 66.5, 71 70, 65.5 70.5 C 62.5 70.8, 60.3 69.5, 60.3 66 Z'},
@@ -579,17 +598,17 @@ const B_MUS=[
 function muscleShape(m,fill,tip){
  const core=m.r?'<rect x="'+m.r[0]+'" y="'+m.r[1]+'" width="'+m.r[2]+'" height="'+m.r[3]+'" rx="'+m.r[4]+'"':'<path d="'+m.d+'"';
  return core+' fill="'+fill+'" stroke="#fff" stroke-width="1.2" data-tip="'+tip+'"/>';}
-function anatomyFig(mus,label,counts,max){
+function anatomyFig(mus,label,counts,max,gg){
  const half='<path d="'+SIL+'"/>';
  let s='<g fill="#15171C" opacity=".07">'+half+'<g transform="translate(120,0) scale(-1,1)">'+half+'</g>'+
   '<rect x="55.5" y="20" width="9" height="12" rx="2.5"/><ellipse cx="60" cy="17" rx="9.5" ry="11"/></g>';
- mus.forEach(m=>{const fill=heat(counts[m.g]||0,max);
+ mus.forEach(m=>{const fill=heat(counts[m.g]||0,max,(gg||{})[m.g]);
   const tip=encodeURIComponent(m.g+' · '+nf1.format(counts[m.g]||0)+' sets in 4 wk');
   s+=muscleShape(m,fill,tip);
   if(m.mir!==false&&!m.r)s+='<g transform="translate(120,0) scale(-1,1)">'+muscleShape(m,fill,tip)+'</g>';});
  return '<figure><svg viewBox="20 0 80 240">'+s+'</svg><figcaption>'+label+'</figcaption></figure>';}
-function anatomySvg(counts,max){
- return '<div class="anat">'+anatomyFig(F_MUS,'Voor',counts,max)+anatomyFig(B_MUS,'Achter',counts,max)+'</div>';}
+function anatomySvg(counts,max,gg){
+ return '<div class="anat">'+anatomyFig(F_MUS,'Voor',counts,max,gg)+anatomyFig(B_MUS,'Achter',counts,max,gg)+'</div>';}
 /* ============ ui state ============ */
 let ui={tab:'home',screen:null,tplEditId:null,progressEx:null,pickerCtx:null,pickerSearch:'',histAll:false,exSearch:'',pendingConfirm:null,importKind:null,importRows:null,timer:null};
 const $=s=>document.querySelector(s);
@@ -687,7 +706,7 @@ function vHome(){
   h+='<div class="next '+GRADS[nt.grad]+'"><div class="l">Nu aan de beurt</div><div class="nm">'+esc(nt.name)+'</div><div class="m">'+meta+'</div>'+
    '<button class="go" data-a="startTpl" data-id="'+nt.id+'">Start</button></div>';
  }
- h+='<div class="pills">'+db.templates.filter(t=>db.active||!nt||t.id!==nt.id).map(t=>'<button class="pill" data-a="startTpl" data-id="'+t.id+'"><span class="gdot '+GRADS[t.grad]+'"></span>'+esc(t.name)+'</button>').join('')+
+ h+='<div class="pills">'+db.templates.filter(t=>db.active||!nt||t.id!==nt.id).map(t=>'<button class="pill" data-a="startTpl" data-id="'+t.id+'"><span class="pbar '+GRADS[t.grad]+'" style="height:22px"></span>'+esc(t.name)+'</button>').join('')+
   '<span class="brk"></span><button class="pill ghost" data-a="cardioAdd">'+I.act+'Cardio loggen</button><button class="pill ghost" data-a="startEmpty">+ Lege workout</button></div>';
  /* stats */
  const wkNow=monday(today);const wkPrevD=pD(wkNow);wkPrevD.setDate(wkPrevD.getDate()-7);
@@ -720,10 +739,10 @@ function activeStats(){
  return {vol,done};}
 function fmtDur(ms){const m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'u'+String(m%60).padStart(2,'0'):m+' min';}
 function cmpArrow(exId,si,set,ctx){
- const prev=prevEntryFor(exId,ctx);if(!prev||!prev.sets[si])return ['flat','·'];
+ const prev=prevEntryFor(exId,ctx);if(!prev||!prev.sets[si])return ['flat',''];
  const pv=setVol(prev.sets[si]),cv=setVol(set);
- if(!pv||!cv)return ['flat','·'];
- if(cv>pv*1.005)return ['up','▲'];if(cv<pv*0.995)return ['down','▼'];return ['flat','='];}
+ if(!pv||!cv)return ['flat',''];
+ if(cv>pv*1.005)return ['up','▲'];if(cv<pv*0.995)return ['down','▼'];return ['flat',''];}
 function activeGrad(){const a=db.active;if(!a)return 'white';const t=db.templates.find(t=>t.id===a.tplId);return (t&&t.grad)||NAMEGRAD[a.name]||'white';}
 function setRowHtml(ctx,ei,si,set,exId){
  const prev=prevEntryFor(exId,ctx);const ps=prev?prev.sets[si]:null;
@@ -742,9 +761,9 @@ function entryCard(ctx,en,ei){
  const ex=db.exercises[en.ex]||{name:'?',setting:''};
  const prev=prevEntryFor(en.ex,ctx);
  return '<div class="card" id="card-'+ctx+'-'+ei+'"><div class="row" style="align-items:flex-start">'+
-  '<div class="grow"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="exname">'+esc(ex.name)+'</span>'+
-  (ex.setting?'<button class="setting" data-a="editEx" data-id="'+en.ex+'">'+esc(ex.setting)+'</button>':'<button class="setting" style="color:var(--ink3);background:none;padding-left:0" data-a="editEx" data-id="'+en.ex+'">+ stand</button>')+'</div>'+
-  '<div class="prevline">'+(prev?'Vorige: '+setsStr(prev.sets)+', '+dShort(prev.date):'Eerste keer')+'</div></div>'+
+  '<div class="grow"><div class="exname">'+esc(ex.name)+'</div>'+
+  '<div class="exmeta"><button class="setting'+(ex.setting?'':' unset')+'" data-a="editEx" data-id="'+en.ex+'">'+(ex.setting?esc(ex.setting):'+ stand')+'</button>'+
+  '<span class="prevline">'+(prev?'Vorige: '+setsStr(prev.sets)+', '+dShort(prev.date):'Eerste keer')+'</span></div></div>'+
   '<button class="iconbtn sm" data-a="noteToggle" data-ctx="'+ctx+'" data-e="'+ei+'" style="'+(en.note?'color:var(--blue)':'color:var(--ink3)')+'" aria-label="Notitie">'+I.note+'</button>'+
   '<button class="iconbtn sm" style="color:var(--ink3)" data-a="delEntry" data-ctx="'+ctx+'" data-e="'+ei+'" aria-label="Oefening uit workout halen">'+I.x+'</button></div>'+
   '<div class="setrows">'+en.sets.map((s,si)=>setRowHtml(ctx,ei,si,s,en.ex)).join('')+'</div>'+
@@ -885,9 +904,10 @@ function vProgress(){
  const max=entries.length?entries[0][1]:0;
  h+='<div class="card"><div class="row"><b class="grow exname">Spiergroepen</b><span class="chip set">laatste 4 weken</span></div>';
  if(max){
-  h+=anatomySvg(counts,max);
-  h+='<div class="row" style="margin-top:12px;gap:8px"><span class="mono dim" style="font-size:9.5px">0</span><div class="heatbar"></div><span class="mono dim" style="font-size:9.5px">'+nf1.format(max)+' sets</span></div>';
-  h+='<div style="margin-top:10px">'+entries.map(([g,n])=>'<div class="srow" style="padding:5px 0"><span style="font-size:13px;font-weight:600;width:96px;flex:none">'+esc(g)+'</span><div class="grow"><div class="grow-bar" style="width:'+Math.round(n/max*100)+'%"></div></div><span class="mono num dim" style="font-size:11.5px">'+nf1.format(n)+' sets</span></div>').join('')+'</div>';
+  const gg=groupGrads(28);const used=[...new Set(Object.values(gg))];
+  h+=anatomySvg(counts,max,gg);
+  h+=legend(used.map(g=>({n:TPLNAME[g]||g,c:PLATE[g]})))+'<div class="dim" style="font-size:13px;margin-top:4px">Kleur: de workout die de spier het meest traint. Hoe voller, hoe meer sets.</div>';
+  h+='<div style="margin-top:10px">'+entries.map(([g,n])=>'<div class="srow" style="padding:5px 0"><span style="font-size:14px;font-weight:600;width:100px;flex:none">'+esc(g)+'</span><div class="grow"><div class="grow-bar" style="width:'+Math.round(n/max*100)+'%;background:'+(PLATE[gg[g]]||PLATE.white)+'"></div></div><span class="cnum" style="font-size:16px;width:58px;text-align:right">'+nf1.format(n)+' sets</span></div>').join('')+'</div>';
  } else h+='<div class="empty">Nog geen sets in de laatste 4 weken. Start een workout en dit vult zich vanzelf.</div>';
  h+='</div>';
  /* weekly volume */
@@ -895,10 +915,11 @@ function vProgress(){
  for(let i=7;i>=0;i--){const d=pD(now);d.setDate(d.getDate()-7*i);
   const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   weeks.push({key,label:d.getDate()+'/'+(d.getMonth()+1),v:0,n:0});}
- db.sessions.forEach(s=>{const m=monday(s.date);const w=weeks.find(w=>w.key===m);if(w){w.v+=sessVol(s);w.n++}});
+ db.sessions.forEach(s=>{const m=monday(s.date);const w=weeks.find(w=>w.key===m);if(w){const v=sessVol(s);w.v+=v;w.n++;const g=gradFor(s);(w.by=w.by||{})[g]=(w.by[g]||0)+v}});
+ const wkGr=[...new Set(weeks.flatMap(w=>Object.keys(w.by||{})))];
  h+='<h2>Weekvolume <span class="mini">laatste 8 weken</span></h2><div class="card">'+
-  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v)})),'#15171C',{fmt:v=>nf0.format(v)})+
-  '<div class="legend"><span><span class="ldot" style="background:#15171C"></span>totaal volume (kg)</span></div></div>';
+  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v),parts:wkGr.map(g=>({v:(w.by||{})[g]||0,c:PLATE[g]}))})),'#15171C',{fmt:v=>nf0.format(v)})+
+  legend(wkGr.map(g=>({n:TPLNAME[g]||g,c:PLATE[g]})))+'</div>';
  /* cardio */
  const cw=weekMinutes();const cwTot=cw[cw.length-1].v;
  h+='<h2>Cardio <span class="mini">minuten per week</span></h2><div class="card">';
