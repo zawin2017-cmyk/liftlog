@@ -1,5 +1,8 @@
 import { chromium } from 'playwright-core';
-const file = process.argv[2], out = process.argv[3];
+import path from 'node:path';
+import fs from 'node:fs';
+const file = path.resolve(process.argv[2]), out = path.resolve(process.argv[3]);
+fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 for (const w of [375, 1440]) {
   const p = await b.newPage({ viewport: { width: w, height: 812 }, deviceScaleFactor: 2 });

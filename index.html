@@ -21,6 +21,8 @@
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1170x2532.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1125x2436.png">
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1080x2340.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/splash-750x1334.png">
 <link rel="preload" href="./fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +34,7 @@
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(./fonts/barlow-condensed-700.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(./fonts/barlow-condensed-800.woff2) format('woff2')}
 :root{
-  --bg:#EBEDF0; --card:#FFFFFF; --ink:#15171C; --ink2:#5B606B; --ink3:#949AA4;
+  --bg:#EBEDF0; --card:#FFFFFF; --ink:#15171C; --ink2:#5B606B; --ink3:#6E747E;
   --line:#E1E4E8; --line2:#CDD1D7; --fill:#F2F3F5;
   --red:#D7263D; --blue:#1F56D6; --yel:#F2B705; --grn:#1E9E55; --grnD:#13703C;
   --up:#1E9E55; --down:#C2410C;
@@ -71,7 +73,7 @@ h2 .mini{font-family:var(--sans);font-weight:600;color:var(--ink3);margin-left:a
 .grow{flex:1 1 auto}
 button{font-family:var(--sans);border:0;background:none;color:var(--ink);cursor:pointer;font-size:15px;font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:12px;min-height:46px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 12px;white-space:nowrap;border-radius:12px;min-height:46px;
   background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;transition:transform .12s}
 .btn:active,.pill:active,.tcard:active,.iconbtn:active,.sesscard:active,.listrow:active,.pitem:active{transform:scale(.97)}
 .btn.acc{background:var(--ink);border-color:var(--ink);color:#fff;font-family:var(--cond);font-weight:800;font-size:19px;letter-spacing:.01em}
@@ -80,10 +82,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn.danger{color:#B3261E;background:#FCEDEE;border:1px solid #F4C9CE}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;font-size:12.5px;font-weight:600;
   background:var(--fill);color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.chip.up{color:#fff;background:var(--grn)}
+.chip.up{color:#fff;background:var(--grnD)}
 .chip.down{color:#fff;background:var(--down)}
-.chip.pr{color:var(--ink);background:var(--yel)}
-.chip.set{}
+.chip.pr{color:var(--yel);background:var(--ink);font-weight:700}
+.chip.up,.chip.down,.chip.set{font-family:var(--cond);font-size:15.5px;font-weight:700;padding:2px 8px}
+.cnum{font-family:var(--cond);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{width:5px;height:30px;border-radius:3px;background:var(--pc);flex:none}
 .chip.click{cursor:pointer;border:1px solid var(--line);background:var(--card)}
 .chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mono{font-family:var(--sans)}
@@ -97,9 +101,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .gdot{width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.4)}
 /* streak: plates on a sleeve */
 .streak{display:block}
-.streak .top{display:flex;align-items:center;gap:12px}
+.streak .top{display:flex;align-items:center;gap:12px;min-height:56px}
 .streak .txt b{font-family:var(--cond);font-size:30px;font-weight:800;line-height:1;display:block}
-.streak .txt small{color:var(--ink2);font-size:13.5px;font-weight:600}
+.streak .ssub{color:var(--ink2);font-size:14px;font-weight:600;margin-top:2px}
 .sleeve{margin-left:auto;display:flex;align-items:center;height:56px;flex:none}
 .sleeve .rod{width:18px;height:8px;background:#B9BDC4;border-radius:2px 0 0 2px}
 .sleeve .pl{width:8px;height:52px;border-radius:3px;margin-left:2px;background:var(--pc)}
@@ -136,7 +140,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .tiles.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
 .card .tile{background:var(--fill);border:0;padding:10px 12px}
-.tile .lbl{font-size:13px;font-weight:600;color:var(--ink2)}
+.tile .lbl{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .val{font-family:var(--cond);font-size:34px;font-weight:800;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles.three .val{font-size:28px}
 .tile .val small{font-size:16px;font-weight:700;color:var(--ink2)}
@@ -146,14 +150,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   background:var(--bg);border-bottom:1px solid var(--line)}
 .shead .ttl{font-family:var(--cond);font-size:26px;font-weight:800;line-height:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shead .meta{display:block;color:var(--ink2);font-size:13px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shead .btn.acc{min-height:42px;padding:0 16px;border-radius:10px;flex:none;white-space:nowrap}
+.shead .btn.acc{min-height:44px;padding:0 16px;border-radius:10px;flex:none;white-space:nowrap}
 .segs{display:flex;gap:3px;margin-top:12px}
 .segs i{flex:1;height:6px;border-radius:2px;background:#D3D6DB;overflow:hidden;display:block}
 .segs i b{display:block;height:100%;background:var(--pc,var(--ink));border-radius:2px;transition:width .25s}
-.iconbtn{width:42px;height:42px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .12s}
-.iconbtn.sm{width:34px;height:34px;border-radius:9px;border:0;background:transparent}
+.iconbtn{width:44px;height:44px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .12s}
+.iconbtn.sm{width:44px;height:44px;border-radius:10px;border:0;background:transparent;margin:-5px -6px -5px 0}
 .exname{font-family:var(--cond);font-size:24px;font-weight:700;line-height:1.1}
-.setting{font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--fill);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.setting{position:relative;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--fill);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.setting::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
 .prevline{font-size:13.5px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums}
 .setrows{margin:10px -16px 0}
 .setrow{position:relative;overflow:hidden;border-top:1px solid #EEF0F2}
@@ -172,7 +177,7 @@ input.in{background:var(--fill);border:1.5px solid transparent;border-radius:10p
 .fld input.in,.pwrap input.in{font-family:var(--cond);font-size:28px;font-weight:700;height:46px;padding:2px 2px 0;text-align:center;font-variant-numeric:tabular-nums}
 input.in:focus{outline:none;border-color:var(--ink);background:var(--card)}
 input.in::placeholder{color:#9EA3AB}
-.fld input.in::placeholder,.pwrap input.in::placeholder{color:#B4B8BF;font-weight:700}
+.fld input.in::placeholder,.pwrap input.in::placeholder{color:#7A808A;font-weight:700}
 .setrow.done input.in{background:var(--card);border-color:#ECEEF1}
 .setrow.done input.in:focus{border-color:var(--ink)}
 .x{color:var(--ink3);flex:none;font-size:16px;font-weight:600}
@@ -191,8 +196,8 @@ input.in::placeholder{color:#9EA3AB}
 #tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;
   width:min(calc(100% - 28px),452px);display:flex;border-radius:20px;padding:6px;
   background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,22,28,.12)}
-#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:14px;color:#8A8F98;font-size:11px;font-weight:600;transition:color .15s}
-#tabbar button.on{color:var(--red)}
+#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:14px;color:#6B707A;font-size:11.5px;font-weight:600;transition:color .15s,background .15s}
+#tabbar button.on{color:var(--ink);background:var(--fill);font-weight:700}
 #tabbar svg{width:23px;height:23px}
 /* charts */
 .chart{width:100%;display:block}
@@ -204,10 +209,10 @@ input.in::placeholder{color:#9EA3AB}
 .anat figure{flex:1;max-width:150px;text-align:center}
 .anat svg{width:100%;display:block}
 .anat figcaption{font-size:12.5px;font-weight:600;color:var(--ink3);margin-top:4px}
-.heatbar{height:8px;border-radius:4px;flex:1;background:linear-gradient(90deg,#F7D4D8,#EE8F9A,#DC3F52,#A3172A)}
-.grow-bar{height:8px;border-radius:2px;background:var(--red);min-width:3px}
+.heatbar{height:8px;border-radius:4px;flex:1;background:linear-gradient(90deg,#D5D8DE,#9EA4AE,#5C626D,#15171C)}
+.grow-bar{height:8px;border-radius:2px;background:var(--ink);min-width:3px}
 /* history */
-.sesscard{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;transition:transform .12s}
+.sesscard{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;transition:transform .12s;border-left:6px solid var(--pc,var(--grn))}
 .sesscard .t{font-family:var(--cond);font-weight:700;font-size:21px;line-height:1.1}
 .sesscard .d{font-size:13px;color:var(--ink2);margin-top:1px}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
@@ -245,7 +250,7 @@ input.in::placeholder{color:#9EA3AB}
   padding:12px 18px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(21,23,28,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.show.act{pointer-events:auto}
-#toast .tact{color:var(--yel);font-weight:700;font-size:14.5px;white-space:nowrap;padding:4px 0}
+#toast .tact{color:var(--yel);font-weight:700;font-size:14.5px;white-space:nowrap;min-height:44px;padding:0 8px;margin:-10px -10px -10px 0}
 #toast .tmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tip{position:fixed;z-index:90;background:var(--ink);border-radius:10px;padding:7px 11px;
   font-size:12.5px;font-weight:600;color:#fff;pointer-events:none;opacity:0;transition:.15s;max-width:230px}
@@ -282,7 +287,7 @@ const GROUPS=['Borst','Traps','Upper back','Lats','Lower back','Schouders','Bice
 const GRADS={ant:'g-ant',post:'g-post',legs:'g-legs',fb:'g-fb',white:'g-white'};
 const NAMEGRAD={'Anterior':'ant','Posterior':'post','Legs':'legs','Full Body':'fb'};
 const CARDIO_TYPES=['Loopband','Buiten hardlopen','Fiets','Stairmaster','Roeien','Zwemmen','Anders'];
-const HEAT=['#F7D4D8','#EE8F9A','#DC3F52','#A3172A'];
+const HEAT=['#D5D8DE','#9EA4AE','#5C626D','#15171C'];
 const nf1=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1});
 const nf0=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:0});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -306,10 +311,10 @@ const I={
  note:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
  x:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
  act:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>',
- home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-5v-6h-5v6h-5a1 1 0 01-1-1z"/></svg>',
- chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5l5-7 4 3.5 7.5-9.5"/><circle cx="20" cy="6.5" r="1.6" fill="currentColor" stroke="none"/></svg>',
- clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2.4"/></svg>',
- dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="6.6" height="6.6" rx="2.2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2.2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2.2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2.2"/></svg>'
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-5v-6h-5v6h-5a1 1 0 01-1-1z"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5l5-7 4 3.5 7.5-9.5"/><circle cx="20" cy="6.5" r="1.6" fill="currentColor" stroke="none"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2.4"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6.6" height="6.6" rx="2.2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2.2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2.2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2.2"/></svg>'
 };
 /* ============ seed & migrate ============ */
 function seedDB(){
@@ -378,6 +383,7 @@ function migrate(d){
  }
  for(const id in (d.exercises||{}))if(!GROUPS.includes(d.exercises[id].group))d.exercises[id].group='Overig';
  d.cardio=d.cardio||[];
+ d.flags=d.flags||{};d.body=d.body||[];
  d.v=6;
  return d;
 }
@@ -525,7 +531,7 @@ function barChart(rows,color,opts){
  const avail=(W-pl-pr)/rows.length;const bw=Math.min(24,Math.max(5,avail-3));
  let bars='';rows.forEach((r,i)=>{
   const x=pl+avail*i+(avail-bw)/2;const y=Y(r.v||0);const hb=H-pb-y;const rad=Math.min(4,bw/2,Math.max(hb,0.01));
-  if(r.v>0)bars+='<path d="M'+x.toFixed(1)+' '+(H-pb)+' L'+x.toFixed(1)+' '+(y+rad).toFixed(1)+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+rad).toFixed(1)+' '+y.toFixed(1)+' L'+(x+bw-rad).toFixed(1)+' '+y.toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+rad).toFixed(1)+' L'+(x+bw).toFixed(1)+' '+(H-pb)+' Z" fill="'+color+'" fill-opacity="'+(i===rows.length-1?1:0.7)+'"/>';
+  if(r.v>0)bars+='<path d="M'+x.toFixed(1)+' '+(H-pb)+' L'+x.toFixed(1)+' '+(y+rad).toFixed(1)+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+rad).toFixed(1)+' '+y.toFixed(1)+' L'+(x+bw-rad).toFixed(1)+' '+y.toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+rad).toFixed(1)+' L'+(x+bw).toFixed(1)+' '+(H-pb)+' Z" fill="'+color+'" fill-opacity="'+(i===rows.length-1?1:0.28)+'"/>';
   else bars+='<line x1="'+x.toFixed(1)+'" y1="'+(H-pb-1)+'" x2="'+(x+bw).toFixed(1)+'" y2="'+(H-pb-1)+'" stroke="#D3D6DB" stroke-width="2"/>';
   bars+='<rect x="'+(pl+avail*i).toFixed(1)+'" y="'+pt+'" width="'+avail.toFixed(1)+'" height="'+(H-pt-pb)+'" fill="rgba(0,0,0,0)" data-tip="'+encodeURIComponent(r.label+': '+(opts.fmt?opts.fmt(r.v||0):nf0.format(r.v||0)))+'"/>';});
  let xl='';const li=rows.length-1;
@@ -599,7 +605,7 @@ function haptic(){try{
  const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);
  document.head.appendChild(l);l.click();l.remove();}catch(e){}}
 function openModal(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#modal').classList.add('open');}
-function closeModal(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';ui.pendingConfirm=null;}
+function closeModal(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';ui.pendingConfirm=null;ui.detailId=null;}
 function confirmBox(title,msg,btnTxt,fn,danger){ui.pendingConfirm=fn;
  openModal('<div class="mtitle">'+esc(title)+'</div><div class="msub">'+esc(msg)+'</div>'+
  '<div class="row" style="margin-top:18px"><button class="btn wide" data-a="closeModal">Annuleer</button>'+
@@ -663,8 +669,8 @@ function vHome(){
   const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const g=dayMap[iso];const c=!g&&cardioDays[iso];
   strip+='<div class="day '+(g?'on '+GRADS[g]:c?'cardio':'')+(i===0?' today':'')+'"><i></i>'+names[(d.getDay()+6)%7]+'</div>';}
- h+='<div class="card streak"><div class="top"><div class="txt"><b class="num">'+(sk.streak>0?sk.streak+(sk.streak===1?' week':' weken'):'Start je reeks')+'</b>'+
-  '<small>'+(sk.streak>0?'op rij, ':'')+(sk.thisCount>0?sk.thisCount+' training'+(sk.thisCount>1?'en':'')+' deze week':(sk.streak>0?'train deze week om hem te verlengen':'één training deze week en hij loopt'))+'</small></div>'+sleeve+'</div>'+
+ h+='<div class="card streak"><div class="top"><div class="txt"><b class="num">'+(sk.streak>0?sk.streak+(sk.streak===1?' week':' weken'):'Start je reeks')+'</b></div>'+sleeve+'</div>'+
+  '<div class="ssub">'+(sk.streak>0?'op rij, ':'')+(sk.thisCount>0?sk.thisCount+' training'+(sk.thisCount>1?'en':'')+' deze week':(sk.streak>0?'train deze week om hem te verlengen':'één training deze week en hij loopt'))+'</div>'+
   '<div class="days">'+strip+'</div></div>';
  /* nu aan de beurt */
  if(db.active){
@@ -698,8 +704,9 @@ function vHome(){
  if(prs.length){h+='<h2>Recente PR’s</h2><div class="card">'+prs.map(p=>'<div class="srow"><span class="chip pr">PR</span><div class="grow"><b style="font-size:15px">'+esc(db.exercises[p.ex]?.name||p.ex)+'</b><div class="dim" style="font-size:13px">'+dShort(p.date)+', '+p.kind+'</div></div><span class="num" style="font-family:var(--cond);font-weight:700;font-size:22px;white-space:nowrap;flex:none">'+(p.kind==='gewicht'&&p.set?p.set.r+' × '+kg(p.set.w):nf0.format(p.val)+' kg')+'</span></div>').join('')+'</div>';}
  return h;}
 /* ============ views: session ============ */
-function prevEntryFor(exId){
- const hist=exHistory(exId);return hist.length?hist[hist.length-1]:null;}
+function prevEntryFor(exId,ctx){
+ let upto=null;if(ctx&&ctx!=='A'){const i=db.sessions.findIndex(s=>s.id===ctx);if(i>=0)upto=i;}
+ const hist=exHistory(exId,upto);return hist.length?hist[hist.length-1]:null;}
 function newSetRow(){return {w:null,r:null,p:0,done:false}}
 function startSession(tpl){
  const entries=(tpl?tpl.exIds:[]).map(exId=>{
@@ -709,18 +716,18 @@ function startSession(tpl){
  save();ui.screen='session';render();window.scrollTo(0,0);}
 function activeStats(){
  const a=db.active;let vol=0,done=0;
- a.entries.forEach(e=>e.sets.forEach(s=>{vol+=setVol(s);if(s.done)done++}));
+ a.entries.forEach(e=>e.sets.forEach(s=>{if(s.done){vol+=setVol(s);done++}}));
  return {vol,done};}
 function fmtDur(ms){const m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'u'+String(m%60).padStart(2,'0'):m+' min';}
-function cmpArrow(exId,si,set){
- const prev=prevEntryFor(exId);if(!prev||!prev.sets[si])return ['flat','·'];
+function cmpArrow(exId,si,set,ctx){
+ const prev=prevEntryFor(exId,ctx);if(!prev||!prev.sets[si])return ['flat','·'];
  const pv=setVol(prev.sets[si]),cv=setVol(set);
  if(!pv||!cv)return ['flat','·'];
  if(cv>pv*1.005)return ['up','▲'];if(cv<pv*0.995)return ['down','▼'];return ['flat','='];}
 function activeGrad(){const a=db.active;if(!a)return 'white';const t=db.templates.find(t=>t.id===a.tplId);return (t&&t.grad)||NAMEGRAD[a.name]||'white';}
 function setRowHtml(ctx,ei,si,set,exId){
- const prev=prevEntryFor(exId);const ps=prev?prev.sets[si]:null;
- const [cc,ca]=cmpArrow(exId,si,set);
+ const prev=prevEntryFor(exId,ctx);const ps=prev?prev.sets[si]:null;
+ const [cc,ca]=cmpArrow(exId,si,set,ctx);
  const d='data-ctx="'+ctx+'" data-e="'+ei+'" data-s="'+si+'"';
  return '<div class="setrow '+(set.done?'done':'')+'" id="row-'+ctx+'-'+ei+'-'+si+'"><div class="sr-main">'+
   '<button class="donebtn" data-a="toggleDone" '+d+' aria-label="Set '+(si+1)+(set.done?' gedaan':' afvinken')+'">'+(si+1)+'</button>'+
@@ -733,7 +740,7 @@ function setRowHtml(ctx,ei,si,set,exId){
   '<button class="delset" data-a="delSet" '+d+'>Wis</button></div></div>';}
 function entryCard(ctx,en,ei){
  const ex=db.exercises[en.ex]||{name:'?',setting:''};
- const prev=prevEntryFor(en.ex);
+ const prev=prevEntryFor(en.ex,ctx);
  return '<div class="card" id="card-'+ctx+'-'+ei+'"><div class="row" style="align-items:flex-start">'+
   '<div class="grow"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="exname">'+esc(ex.name)+'</span>'+
   (ex.setting?'<button class="setting" data-a="editEx" data-id="'+en.ex+'">'+esc(ex.setting)+'</button>':'<button class="setting" style="color:var(--ink3);background:none;padding-left:0" data-a="editEx" data-id="'+en.ex+'">+ stand</button>')+'</div>'+
@@ -775,8 +782,8 @@ function patchRow(ctx,ei,si){
  el.outerHTML=setRowHtml(ctx,ei,si,en.sets[si],en.ex);
  if(ctx==='A')patchSessionHeader();return true;}
 /* vinkje: lege set neemt over wat er grijs in staat (vorige keer), anders de set erboven */
-function fillFromPrev(entry,si){
- const s=entry.sets[si];const prev=prevEntryFor(entry.ex);
+function fillFromPrev(entry,si,ctx){
+ const s=entry.sets[si];const prev=prevEntryFor(entry.ex,ctx);
  let src=prev&&prev.sets[si]?prev.sets[si]:null;
  if(!src||(src.w==null&&src.r==null))src=si>0?entry.sets[si-1]:null;
  if(!src)return;
@@ -785,7 +792,7 @@ function fillFromPrev(entry,si){
 function toggleDoneSet(c){
  const s=c.entry.sets[c.si];
  if(s.done){s.done=false;}
- else{fillFromPrev(c.entry,c.si);
+ else{fillFromPrev(c.entry,c.si,c.ctx);
   if(s.w==null||!(s.r>0)){
    const row=document.getElementById('row-'+c.ctx+'-'+c.ei+'-'+c.si);const inp=row&&row.querySelector(s.w==null?'input.w':'input.r');
    if(inp)inp.focus();toast('Vul eerst kg en reps in');return false;}
@@ -828,9 +835,9 @@ function animateScore(target){
  requestAnimationFrame(step);}
 function finishSession(){
  const a=db.active;
- const any=a.entries.some(e=>e.sets.some(s=>s.w>0&&s.r>0));
- if(!any){toast('Nog geen sets ingevuld');return;}
- a.entries.forEach(e=>{delete e._noteOpen;e.sets=e.sets.filter(s=>s.w!=null||s.r!=null||s.p>0);if(!e.sets.length)e.sets=[newSetRow()]});
+ const any=a.entries.some(e=>e.sets.some(s=>s.done&&s.w!=null&&s.r>0));
+ if(!any){toast('Nog geen sets afgevinkt');return;}
+ a.entries.forEach(e=>{delete e._noteOpen;e.sets=e.sets.filter(s=>s.done&&(s.w!=null||s.r!=null));if(!e.sets.length)e.sets=[newSetRow()]});
  a.entries=a.entries.filter(e=>e.sets.some(s=>s.w!=null||s.r!=null)||e.note);
  const ss={id:uid('s'),date:a.date,name:a.name,tplId:a.tplId,dur:Math.round((Date.now()-a.startedAt)/60000),entries:a.entries};
  db.active=null;db.sessions.push(ss);sortSessions();
@@ -890,8 +897,8 @@ function vProgress(){
   weeks.push({key,label:d.getDate()+'/'+(d.getMonth()+1),v:0,n:0});}
  db.sessions.forEach(s=>{const m=monday(s.date);const w=weeks.find(w=>w.key===m);if(w){w.v+=sessVol(s);w.n++}});
  h+='<h2>Weekvolume <span class="mini">laatste 8 weken</span></h2><div class="card">'+
-  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v)})),'#1F56D6',{fmt:v=>nf0.format(v)})+
-  '<div class="legend"><span><span class="ldot" style="background:#2a78d6"></span>totaal volume (kg)</span></div></div>';
+  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v)})),'#15171C',{fmt:v=>nf0.format(v)})+
+  '<div class="legend"><span><span class="ldot" style="background:#15171C"></span>totaal volume (kg)</span></div></div>';
  /* cardio */
  const cw=weekMinutes();const cwTot=cw[cw.length-1].v;
  h+='<h2>Cardio <span class="mini">minuten per week</span></h2><div class="card">';
@@ -917,27 +924,27 @@ function vProgress(){
   const base=baseline(hist.slice(0,-1));
   const lastDelta=lastH&&lastH.vol&&base?(lastH.vol-base)/base*100:null;
   h+='<div class="card"><div class="row" style="flex-wrap:wrap"><b class="grow exname">'+esc(ex.name)+'</b>'+(ex.setting?'<span class="setting">'+esc(ex.setting)+'</span>':'')+'</div>';
-  h+='<div class="tiles three" style="margin-top:12px"><div class="tile"><div class="lbl">Top gewicht</div><div class="val">'+(maxW?kg(maxW):'–')+'</div><div class="foot">kg</div></div>'+
-   '<div class="tile"><div class="lbl">Beste volume</div><div class="val">'+(maxV?nf0.format(maxV):'–')+'</div><div class="foot">kg per sessie</div></div>'+
-   '<div class="tile"><div class="lbl">Laatste</div><div class="val" style="font-size:16px">'+(lastDelta!=null?badge(lastDelta):'<span class="dim">–</span>')+'</div><div class="foot">'+(lastH?dShort(lastH.date):'')+'</div></div></div>';
+  h+='<div class="tiles three" style="margin-top:12px"><div class="tile"><div class="lbl">Topgewicht</div><div class="val">'+(maxW?kg(maxW):'–')+'</div><div class="foot">kg</div></div>'+
+   '<div class="tile"><div class="lbl">Beste sessie</div><div class="val">'+(maxV?nf0.format(maxV):'–')+'</div><div class="foot">kg volume</div></div>'+
+   '<div class="tile"><div class="lbl">Laatste</div><div class="val '+(lastDelta==null?'':lastDelta>0.5?'upA':lastDelta<-0.5?'downA':'')+'">'+(lastDelta!=null?pct(lastDelta):'–')+'</div><div class="foot">'+(lastH?dShort(lastH.date):'')+'</div></div></div>';
   const rows=hist.filter(x=>x.vol||x.topW!=null);
   if(rows.length>=2){
    let prevMax=0;const chartRows=rows.map(x=>{const pr=x.topW!=null&&x.topW>prevMax+0.01&&prevMax>0;if(x.topW!=null)prevMax=Math.max(prevMax,x.topW);return {label:dShort(x.date),v:[x.topW],pr};});
-   h+='<div style="margin-top:14px">'+lineChart(chartRows,[{n:'top gewicht',c:'#1F56D6'}],{fmt:kg})+legend([{n:'top gewicht (kg)',c:'#1F56D6'},{n:'○ PR',c:'#D9A406'}])+'</div>';
-   h+='<div style="margin-top:16px">'+barChart(rows.map(x=>({label:dShort(x.date),v:Math.round(x.vol||0)})),'#1F56D6',{h:110,fmt:v=>nf0.format(v)})+'<div class="legend"><span><span class="ldot" style="background:#2a78d6"></span>volume per sessie (kg)</span></div></div>';
+   h+='<div style="margin-top:14px">'+lineChart(chartRows,[{n:'top gewicht',c:'#15171C'}],{fmt:kg})+legend([{n:'top gewicht (kg)',c:'#15171C'},{n:'○ PR',c:'#D9A406'}])+'</div>';
+   h+='<div style="margin-top:16px">'+barChart(rows.map(x=>({label:dShort(x.date),v:Math.round(x.vol||0)})),'#15171C',{h:110,fmt:v=>nf0.format(v)})+'<div class="legend"><span><span class="ldot" style="background:#15171C"></span>volume per sessie (kg)</span></div></div>';
   } else h+='<div class="empty">Nog te weinig data voor een grafiek. Log nog een sessie met deze oefening.</div>';
   const list=ui.histAll?hist.slice().reverse():hist.slice(-6).reverse();
   h+='<div style="margin-top:8px">'+list.map(x=>{
    const idx=db.sessions.findIndex(s=>s.id===x.sid);
    const b=baseline(exHistory(exId,idx));
    const d=x.vol&&b?(x.vol-b)/b*100:null;
-   return '<div class="srow"><span class="mono dim" style="font-size:11px;width:52px;flex:none">'+dShort(x.date)+'</span><span class="grow mono num" style="font-size:12.5px">'+setsStr(x.sets)+'</span>'+(x.vol?badge(d):'')+'</div>';}).join('')+
+   return '<div class="srow"><span class="dim" style="font-size:13px;width:54px;flex:none">'+dShort(x.date)+'</span><span class="grow cnum" style="font-size:17px;white-space:normal">'+setsStr(x.sets)+'</span>'+(x.vol?badge(d):'')+'</div>';}).join('')+
    (hist.length>6&&!ui.histAll?'<button class="btn ghost wide" style="margin-top:8px;padding:8px" data-a="histAll">Toon alles ('+hist.length+')</button>':'')+'</div>';
   h+='</div>';
  } else h+='<div class="card"><div class="empty">Nog geen oefeningen gelogd.</div></div>';
  /* pr feed */
  const prs=prFeed().slice(0,8);
- h+='<h2>PR-feed</h2><div class="card">'+(prs.length?prs.map(p=>'<div class="srow"><span class="chip pr">PR</span><div class="grow"><b style="font-size:13.5px">'+esc(db.exercises[p.ex]?.name||'')+'</b><div class="dim mono" style="font-size:11px">'+dShort(p.date)+' · nieuw '+p.kind+'srecord</div></div><span class="mono num soft" style="font-size:13px">'+(p.kind==='gewicht'&&p.set?p.set.r+'×'+kg(p.set.w):nf0.format(p.val)+' kg')+'</span></div>').join(''):'<div class="empty">Nog geen PR’s. Die komen vanzelf.</div>')+'</div>';
+ h+='<h2>PR-feed</h2><div class="card">'+(prs.length?prs.map(p=>'<div class="srow"><span class="chip pr">PR</span><div class="grow"><b style="font-size:15px">'+esc(db.exercises[p.ex]?.name||'')+'</b><div class="dim" style="font-size:13px">'+dShort(p.date)+', nieuw '+p.kind+'srecord</div></div><span class="cnum">'+(p.kind==='gewicht'&&p.set?p.set.r+' × '+kg(p.set.w):nf0.format(p.val)+' kg')+'</span></div>').join(''):'<div class="empty">Nog geen PR’s. Die komen vanzelf.</div>')+'</div>';
  /* body */
  h+='<h2>Lichaam</h2>'+vBodyCard();
  return h;}
@@ -951,10 +958,10 @@ function vBodyCard(){
   const d30=old.length?last.t-old[old.length-1].t:null;
   h+='<div class="row"><div class="grow"><div class="tile" style="border:0;background:none;padding:0;box-shadow:none"><div class="lbl">Trendgewicht</div><div class="val">'+kg(last.t)+'<small> kg</small></div><div class="foot">'+(d30!=null?(d30<=0?'<span class="upA">▼ ':'<span class="downA">▲ ')+kg(Math.abs(d30))+' kg</span> in 30 dagen':'laatste weging: '+kg(last.w)+' kg · '+dShort(last.d))+'</div></div></div>'+
    '<div style="flex:none;width:120px">'+ (tw.length>=2?'<svg class="chart" viewBox="0 0 120 44">'+(()=>{const vs=tw.slice(-14);const mn=Math.min(...vs.map(v=>v.t)),mx=Math.max(...vs.map(v=>v.t));const sp=(mx-mn)||1;
-    return '<path d="'+smoothPath(vs.map((v,i)=>[6+108*i/(vs.length-1),36-30*((v.t-mn)/sp)]))+'" fill="none" stroke="#13703C" stroke-width="2" stroke-linecap="round"/>';})()+'</svg>':'')+'</div></div>';
+    return '<path d="'+smoothPath(vs.map((v,i)=>[6+108*i/(vs.length-1),36-30*((v.t-mn)/sp)]))+'" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round"/>';})()+'</svg>':'')+'</div></div>';
   if(tw.length>=2){
    const rows=tw.slice(-40).map(b=>({label:dShort(b.d),v:[b.t,b.w]}));
-   h+='<div style="margin-top:12px">'+lineChart(rows,[{n:'trend',c:'#13703C',wd:2.2},{n:'weging',c:'#1E9E55',wd:1.2,dash:true}],{fmt:kg})+legend([{n:'trendgewicht',c:'#13703C'},{n:'weging',c:'#1E9E55'}])+'</div>';}
+   h+='<div style="margin-top:12px">'+lineChart(rows,[{n:'trend',c:'#15171C',wd:2.2},{n:'weging',c:'#8A9099',wd:1.2,dash:true}],{fmt:kg})+legend([{n:'trendgewicht',c:'#15171C'},{n:'weging',c:'#8A9099'}])+'</div>';}
  } else h+='<div class="empty">Nog geen gewichtsdata. Log hieronder je gewicht of importeer uit MacroFactor via Meer → Lichaam.</div>';
  h+='<div class="row" style="margin-top:12px"><input class="in num grow" type="text" inputmode="decimal" placeholder="Gewicht vandaag (kg)" id="bwquick" style="text-align:left;padding:11px 13px;font-weight:500">'+
   '<button class="btn acc" data-a="bwAdd">Log</button></div>';
@@ -962,7 +969,7 @@ function vBodyCard(){
  if(kc.length>=2){
   const avg7=kc.slice(-7).reduce((a,b)=>a+b.kcal,0)/Math.min(kc.length,7);
   h+='<div style="margin-top:16px"><div class="row"><span class="soft grow" style="font-size:13px;font-weight:600">Calorieën</span><span class="mono dim" style="font-size:11px">Ø laatste 7: '+nf0.format(avg7)+' kcal</span></div>'+
-   barChart(kc.map(b=>({label:dShort(b.d),v:b.kcal})),'#E0A800',{h:100,fmt:v=>nf0.format(v)})+'</div>';}
+   barChart(kc.map(b=>({label:dShort(b.d),v:b.kcal})),'#15171C',{h:100,fmt:v=>nf0.format(v)})+'</div>';}
  h+='</div>';return h;}
 /* ============ views: history ============ */
 function vHistory(){
@@ -977,18 +984,18 @@ function vHistory(){
   h+='<h2>'+cap(k)+'</h2>';
   groups[k].forEach(it=>{
    if(it.kind==='s'){const s=it.o;const st=sessionStats(s);
-    h+='<div class="card sesscard" data-a="openSession" data-id="'+s.id+'"><span class="gdot '+GRADS[gradFor(s)]+'"></span>'+
+    h+='<div class="card sesscard '+GRADS[gradFor(s)]+'" data-a="openSession" data-id="'+s.id+'">'+
      '<div class="grow"><div class="t">'+esc(s.name)+'</div><div class="d">'+cap(dLong(s.date))+(s.dur?' · '+fmtDur(s.dur*60000):'')+'</div>'+
      '<div class="chiprow">'+badge(st.score)+'<span class="chip set">'+st.sets+' sets</span><span class="chip set">'+nf0.format(st.vol)+' kg</span>'+(st.prCount?'<span class="chip pr">'+st.prCount+'× PR</span>':'')+'</div></div>'+
      '<span class="dim">'+I.back.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')+'</span></div>';
    } else {const c=it.o;
-    h+='<div class="card sesscard flat" data-a="cardEdit" data-id="'+c.id+'"><span class="cicon">'+I.act+'</span>'+
+    h+='<div class="card sesscard" data-a="cardEdit" data-id="'+c.id+'">'+
      '<div class="grow"><div class="t">'+esc(c.type)+'</div><div class="d">'+cap(dLong(c.d))+(c.note?' · '+esc(c.note):'')+'</div>'+
      '<div class="chiprow"><span class="chip set">'+c.min+' min</span>'+(c.km!=null?'<span class="chip set">'+kg(c.km)+' km</span>':'')+'</div></div>'+
      '<span class="dim">'+I.back.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')+'</span></div>';}});}
  return h;}
 function openSessionDetail(sid){
- const ss=db.sessions.find(s=>s.id===sid);if(!ss)return;
+ const ss=db.sessions.find(s=>s.id===sid);if(!ss)return;ui.detailId=sid;
  const st=sessionStats(ss);
  openModal('<div class="row"><div class="grow"><div class="mtitle">'+esc(ss.name)+'</div><div class="msub">'+badge(st.score)+' <span class="chip set">'+nf0.format(st.vol)+' kg</span></div></div>'+
   '<button class="btn danger" data-a="delSession" data-id="'+sid+'">Verwijder</button></div>'+
@@ -1000,24 +1007,24 @@ function openSessionDetail(sid){
 function vMore(){
  const sz=Math.round(JSON.stringify(db).length/1024);
  let h=hdr('Meer');
- h+='<h2>Templates</h2><div class="card">'+db.templates.map(t=>'<div class="listrow" data-a="tplEdit" data-id="'+t.id+'"><span class="gdot '+GRADS[t.grad]+'"></span><div class="grow"><b style="font-size:14.5px">'+esc(t.name)+'</b><div class="dim" style="font-size:11.5px">'+t.exIds.length+' oefeningen</div></div><span class="dim">'+I.back.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')+'</span></div>').join('')+
+ h+='<h2>Templates</h2><div class="card">'+db.templates.map(t=>'<div class="listrow" data-a="tplEdit" data-id="'+t.id+'"><span class="pbar '+GRADS[t.grad]+'"></span><div class="grow"><b style="font-family:var(--cond);font-size:22px;font-weight:700;line-height:1.1">'+esc(t.name)+'</b><div class="dim" style="font-size:13px">'+t.exIds.length+' oefeningen</div></div><span class="dim">'+I.back.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')+'</span></div>').join('')+
   '<button class="btn ghost wide" style="margin-top:10px" data-a="tplNew">+ Nieuwe template</button></div>';
  const exs=Object.entries(db.exercises).filter(([id,e])=>!e.archived&&(!ui.exSearch||e.name.toLowerCase().includes(ui.exSearch.toLowerCase()))).sort((a,b)=>a[1].name.localeCompare(b[1].name));
  const activeExCount=Object.values(db.exercises).filter(e=>!e.archived).length;
  h+='<h2>Oefeningen <span class="mini">'+activeExCount+'</span></h2><div class="card">'+
   '<input class="in" type="text" placeholder="Zoek oefening..." value="'+esc(ui.exSearch)+'" data-in="exsearch" style="text-align:left;padding:10px 13px;font-weight:500;margin-bottom:6px">'+
-  '<div style="max-height:300px;overflow-y:auto">'+exs.map(([id,e])=>'<div class="listrow" data-a="editEx" data-id="'+id+'"><div class="grow"><b style="font-size:13.5px">'+esc(e.name)+'</b><div class="dim" style="font-size:11px">'+esc(e.group)+(e.setting?' · '+esc(e.setting):'')+'</div></div>'+(e.setting?'<span class="setting">'+esc(e.setting)+'</span>':'')+'</div>').join('')+'</div>'+
+  '<div style="max-height:300px;overflow-y:auto">'+exs.map(([id,e])=>'<div class="listrow" data-a="editEx" data-id="'+id+'"><div class="grow"><b style="font-size:15.5px">'+esc(e.name)+'</b><div class="dim" style="font-size:13px">'+esc(e.group)+(e.setting?' · '+esc(e.setting):'')+'</div></div>'+(e.setting?'<span class="setting">'+esc(e.setting)+'</span>':'')+'</div>').join('')+'</div>'+
   '<button class="btn ghost wide" style="margin-top:10px" data-a="exNew">+ Nieuwe oefening</button></div>';
  /* body & food */
  const recent=[...db.body].sort((a,b)=>a.d<b.d?1:-1).slice(0,5);
  h+='<h2>Lichaam &amp; voeding</h2><div class="card">'+
-  (recent.length?recent.map(b=>'<div class="listrow" data-a="bwEdit" data-id="'+b.d+'"><span class="mono dim" style="font-size:11px;width:56px">'+dShort(b.d)+'</span><div class="grow mono num" style="font-size:13px">'+(b.w!=null?kg(b.w)+' kg':'–')+(b.kcal!=null?' · '+nf0.format(b.kcal)+' kcal':'')+'</div><span class="dim">'+I.note+'</span></div>').join(''):'<div class="empty">Nog geen metingen.</div>')+
-  '<div class="row" style="margin-top:10px"><button class="btn wide" data-a="importOpen" data-id="w">Importeer gewicht</button><button class="btn wide" data-a="importOpen" data-id="k">Importeer kcal</button></div>'+
+  (recent.length?recent.map(b=>'<div class="listrow" data-a="bwEdit" data-id="'+b.d+'"><span class="dim" style="font-size:13px;width:56px;flex:none">'+dShort(b.d)+'</span><div class="grow cnum">'+(b.w!=null?kg(b.w)+' kg':'–')+(b.kcal!=null?'<span class="dim" style="font-family:var(--sans);font-weight:500;font-size:14px">, '+nf0.format(b.kcal)+' kcal</span>':'')+'</div><span class="dim">'+I.note+'</span></div>').join(''):'<div class="empty">Nog geen metingen.</div>')+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="btn wide" data-a="importOpen" data-id="w">Gewicht importeren</button><button class="btn wide" data-a="importOpen" data-id="k">Kcal importeren</button></div>'+
   '<details class="help"><summary>Uit MacroFactor halen</summary><ol><li>MacroFactor: Meer → Data Export → Granular Export</li><li>Kies Scale Weight (of Calories &amp; Macros) en exporteer</li><li>Open het bestand, kopieer de kolommen datum + waarde</li><li>Plak ze hier via de importknop</li></ol></details>'+
   '<details class="help"><summary>Uit Apple Health halen (Opdracht)</summary><ol><li>Opdrachten-app → nieuwe opdracht</li><li>Actie "Zoek gezondheidsmonsters": type Gewicht, laatste 90 dagen</li><li>Actie "Herhaal met elk": voeg Tekst toe met "Startdatum ; Grootte"</li><li>Actie "Combineer tekst" (nieuwe regels) → "Kopieer naar klembord"</li><li>Voer uit en plak hier via Importeer gewicht</li></ol></details></div>';
  /* data */
  h+='<h2>Data</h2><div class="card">'+
-  '<div class="row"><button class="btn wide" data-a="exportOpen">Backup maken</button><button class="btn wide" data-a="backupImportOpen">Backup terugzetten</button></div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn wide" data-a="exportOpen">Backup maken</button><button class="btn wide" data-a="backupImportOpen">Terugzetten</button></div>'+
   '<div class="dim" style="font-size:12px;margin-top:10px;line-height:1.5">Alles staat lokaal op dit toestel ('+sz+' kB). Er is geen cloud-sync: maak af en toe een backup, en gebruik de app steeds vanaf hetzelfde toestel (je beginscherm-app).</div>'+
   '<button class="btn danger wide" style="margin-top:12px" data-a="wipe">Alles wissen</button></div>';
  h+='<h2>Over</h2><div class="card"><div class="soft" style="font-size:14px;line-height:1.6">Liftlog '+APP_V+', gebouwd voor jouw A/P-split, gericht op hypertrofie.<br>Notatie: reps × gewicht in kg, P = partials (tellen half mee in volume).<br>Gemaakt met &lt;3 door Zawin.<br>De score per sessie vergelijkt je volume per oefening met je gemiddelde van de laatste 3 keer. PR’s zijn nieuwe records in top gewicht of sessievolume. De reeks telt weken op rij met minstens één training (kracht of cardio); elke week is een schijf in de kleur van wat je die week het meest deed.<br><br>Updates komen vanzelf binnen. Staat er een nieuwe versie klaar, dan zie je onderin \'Nieuwe versie klaar\'.</div></div>';
@@ -1132,12 +1139,16 @@ document.addEventListener('click',ev=>{
    if(c.ctx==='A'){if(!patchRow('A',c.ei,c.si))render()}else{const sc=$('#sheet').scrollTop;openSessionDetail(c.ctx);$('#sheet').scrollTop=sc}break;}
   case 'addSet':{const c=getSetCtx(el);if(!c)break;c.entry.sets.push(newSetRow());save();
    c.ctx==='A'?render():openSessionDetail(c.ctx);break;}
-  case 'delSet':{const c=getSetCtx(el);if(!c)break;const removed=c.entry.sets.splice(c.si,1)[0];const wasOnly=!c.entry.sets.length;
-   if(wasOnly)c.entry.sets.push(newSetRow());save();
-   const redraw=()=>{if(c.ctx==='A'){if(ui.screen==='session')render()}else if($('#modal').classList.contains('open'))openSessionDetail(c.ctx)};redraw();
-   toast('Set '+(c.si+1)+' gewist','Ongedaan maken',()=>{const h=c.ctx==='A'?db.active:db.sessions.find(x=>x.id===c.ctx);const en=h&&h.entries[c.ei];
-    if(!en||en.ex!==c.entry.ex)return;if(wasOnly&&en.sets.length===1&&en.sets[0].w==null&&en.sets[0].r==null)en.sets=[];
-    en.sets.splice(Math.min(c.si,en.sets.length),0,removed);save();redraw();});break;}
+  case 'delSet':{const c=getSetCtx(el);if(!c)break;const entry=c.entry,holder=c.holder;
+   const removed=entry.sets.splice(c.si,1)[0];const wasOnly=!entry.sets.length;
+   if(wasOnly)entry.sets.push(newSetRow());save();
+   const redraw=()=>{if(c.ctx==='A'){if(ui.screen==='session'&&db.active===holder)render()}
+    else if($('#modal').classList.contains('open')&&ui.detailId===c.ctx)openSessionDetail(c.ctx)};
+   redraw();
+   toast('Set '+(c.si+1)+' gewist','Ongedaan maken',()=>{
+    if(!holder.entries.includes(entry)){toast('Die oefening staat niet meer in de workout');return}
+    if(wasOnly&&entry.sets.length===1&&entry.sets[0].w==null&&entry.sets[0].r==null)entry.sets=[];
+    entry.sets.splice(Math.min(c.si,entry.sets.length),0,removed);save();redraw();});break;}
   case 'delEntry':{const c=getSetCtx(el);if(!c)break;
    confirmBox('Oefening verwijderen',(db.exercises[c.entry.ex]?.name||'Deze oefening')+' uit deze workout halen?','Verwijder',()=>{c.holder.entries.splice(c.ei,1);save();closeModal();c.ctx==='A'?render():openSessionDetail(c.ctx);},true);break;}
   case 'noteToggle':{const c=getSetCtx(el);if(!c)break;c.entry._noteOpen=!c.entry._noteOpen&&!c.entry.note?true:!c.entry._noteOpen;
@@ -1229,9 +1240,9 @@ document.addEventListener('input',ev=>{
  const t=el.dataset.in,id=el.dataset.id;
  if(t==='set'){const c=getSetCtx(el);if(!c)return;const s=c.entry.sets[c.si];const f=el.dataset.f;
   if(f==='w')s.w=parseNum(el.value);else if(f==='r')s.r=parseInt0(el.value);else s.p=parseInt0(el.value)||0;
-  if(s.w>0&&s.r>0&&!s.done){s.done=true;const row=el.closest('.setrow');if(row)row.classList.add('done');}
+  if(s.w!=null&&s.r>0&&!s.done){s.done=true;const row=el.closest('.setrow');if(row)row.classList.add('done');}
   if(f==='p'){const pb=$('#pb-'+c.ctx+'-'+c.ei+'-'+c.si);if(pb){pb.textContent='+'+(s.p||0)+'p';pb.style.display=s.p>0?'':'none';}}
-  const cmp=$('#cmp-'+c.ctx+'-'+c.ei+'-'+c.si);if(cmp){const [cc,ca]=cmpArrow(c.entry.ex,c.si,s);cmp.className='cmp '+cc;cmp.textContent=ca;}
+  const cmp=$('#cmp-'+c.ctx+'-'+c.ei+'-'+c.si);if(cmp){const [cc,ca]=cmpArrow(c.entry.ex,c.si,s,c.ctx);cmp.className='cmp '+cc;cmp.textContent=ca;}
   if(c.ctx==='A')patchSessionHeader();save();}
  else if(t==='enote'){const c=getSetCtx(el);if(!c)return;c.entry.note=el.value;save();}
  else if(t==='sdate'){const ss=db.sessions.find(s=>s.id===el.dataset.ctx);if(ss&&el.value){ss.date=el.value;save();}}

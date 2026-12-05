@@ -93,6 +93,36 @@ check('Sessie bewaard', await page.evaluate(n => db.sessions.length === n + 1 &&
 await page.click('#sheet [data-a=closeModal]', {timeout:3000});
 check('Na Anterior is Posterior aan de beurt', await page.locator('.next .nm').textContent() === 'Posterior');
 
+// --- 2b. regressions from review ---
+// detail in history: tick fills from the session before that one, not from the newest
+const det = await page.evaluate(() => {
+  const idx = db.sessions.findIndex((s, i) => i > 4 && s.tplId === 'anterior');
+  const ss = db.sessions[idx]; const ex = ss.entries[0].ex;
+  const h = exHistory(ex, idx); const exp = h[h.length - 1].sets[0];
+  const st = ss.entries[0].sets[0]; st.w = null; st.r = null; st.done = false; save();
+  openSessionDetail(ss.id); return { id: ss.id, exp };
+});
+await page.locator(`#row-${det.id}-0-0 .donebtn`).click();
+const got = await page.evaluate(id => db.sessions.find(s => s.id === id).entries[0].sets[0], det.id);
+check('Detail Historie: vinkje neemt de sessie daarvoor over', got.w === det.exp.w && got.r === det.exp.r, JSON.stringify({ got, exp: det.exp }));
+await page.evaluate(() => closeModal());
+// unticked set does not count and is not saved
+await page.evaluate(() => { db.active = null; startSession(db.templates[0]); db.active.entries.forEach(e => { while (e.sets.length < 2) e.sets.push(newSetRow()); }); save(); render(); });
+await page.locator('#row-A-0-0 .donebtn').click();
+await page.locator('#row-A-0-1 .donebtn').click();
+await page.locator('#row-A-0-1 .donebtn').click();
+const vols = await page.evaluate(() => { const a = activeStats(); return { done: a.done, vol: a.vol, one: setVol(db.active.entries[0].sets[0]) }; });
+check('Uitgevinkte set telt niet mee in volume', vols.done === 1 && Math.abs(vols.vol - vols.one) < 0.01, JSON.stringify(vols));
+// undo after removing another exercise: no wrong exercise, clear message
+await page.locator('#row-A-1-0 .donebtn').click();
+const n1 = await page.evaluate(() => db.active.entries[1].sets.length);
+await page.evaluate(() => { const en = db.active.entries[1]; const el = document.querySelector('#row-A-1-0 .delset'); el.click(); });
+await page.evaluate(() => { db.active.entries.splice(0, 1); save(); render(); });
+await page.locator('#toast .tact').click({ timeout: 2000 }).catch(() => {});
+const after = await page.evaluate(() => db.active.entries[0].sets.length);
+check('Ongedaan maken vindt de oefening ook na verschuiven', after === n1, after + ' vs ' + n1);
+await page.evaluate(() => { db.active = null; save(); ui.screen = null; render(); });
+
 // --- 3. tabs ---
 for (const t of ['progress', 'history', 'more', 'home']) {
   await page.click(`#tabbar [data-id=${t}]`); await page.waitForTimeout(150);

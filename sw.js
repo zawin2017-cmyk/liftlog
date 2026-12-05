@@ -41,8 +41,10 @@ async function refresh(req, cached) {
   const key = isPage(req) ? './index.html' : req;
   const old = isPage(req) ? await cache.match('./index.html') : cached;
   await cache.put(key, res.clone());
-  if (isPage(req) && old && stamp(old) && stamp(res) && stamp(old) !== stamp(res)) {
-    pending = stamp(res);
+  // compare the page itself, not headers: GitHub Pages may label ./ and ./index.html differently
+  const changed = isPage(req) && old && (await old.clone().text()) !== (await res.clone().text());
+  if (changed) {
+    pending = stamp(res) || 'x';
     // the page that is loading right now is not a client yet: tell it a little later too
     await notify();
     await new Promise(r => setTimeout(r, 2500));
@@ -59,7 +61,7 @@ self.addEventListener('fetch', e => {
       ? await caches.match('./index.html')
       : await caches.match(req, { ignoreSearch: true });
     const net = refresh(req, cached);
-    if (cached && isPage(req) && pending && stamp(cached) === pending) pending = null;
+    if (cached && isPage(req) && pending && (stamp(cached) || 'x') === pending) pending = null;
     if (cached) {
       e.waitUntil(net.catch(() => {}));
       return cached;
