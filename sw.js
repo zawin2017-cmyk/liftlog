@@ -1,31 +1,69 @@
-const C = 'liftlog-5.1';
+// Liftlog service worker.
+// Cache first: the app opens instantly, also without signal in the gym.
+// Every request is refreshed in the background; when index.html changed,
+// the page gets a message and offers a reload ("Nieuwe versie").
+// The cache name follows the visible version in the About text (Liftlog X.Y).
+const C = 'liftlog-6.0';
+const CORE = [
+  './', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png',
+  './fonts/barlow-500.woff2', './fonts/barlow-600.woff2',
+  './fonts/barlow-condensed-700.woff2', './fonts/barlow-condensed-800.woff2'
+];
+
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './icon-180.png'])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'no-cache' })))));
 });
+
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(() => self.clients.claim())
+    .then(() => self.clients.matchAll({ type: 'window' }))
+    .then(cs => cs.forEach(c => c.postMessage({ type: 'liftlog-activated', cache: C }))));
 });
-// netwerk eerst (altijd vers als er verbinding is), cache als fallback voor de gym zonder bereik
+
+const isPage = req => req.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(req.url).pathname);
+const stamp = res => res && (res.headers.get('etag') || res.headers.get('last-modified') || res.headers.get('content-length'));
+let pending = null; // stamp of a newer index.html that is cached but not yet shown
+const notify = () => self.clients.matchAll({ type: 'window' })
+  .then(cs => cs.forEach(c => c.postMessage({ type: 'liftlog-update' })));
+
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'liftlog-check' && pending && e.source) e.source.postMessage({ type: 'liftlog-update' });
+});
+
+async function refresh(req, cached) {
+  const res = await fetch(req, { cache: 'no-cache' });
+  if (!res.ok || new URL(req.url).origin !== location.origin) return res;
+  const cache = await caches.open(C);
+  // page and start_url share one cache entry, so a reload under either URL sees the new version
+  const key = isPage(req) ? './index.html' : req;
+  const old = isPage(req) ? await cache.match('./index.html') : cached;
+  await cache.put(key, res.clone());
+  if (isPage(req) && old && stamp(old) && stamp(res) && stamp(old) !== stamp(res)) {
+    pending = stamp(res);
+    // the page that is loading right now is not a client yet: tell it a little later too
+    await notify();
+    await new Promise(r => setTimeout(r, 2500));
+    await notify();
+  }
+  return res;
+}
+
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith((async () => {
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 4000);
-      const res = await fetch(e.request, { signal: ctrl.signal, cache: 'no-cache' });
-      clearTimeout(t);
-      if (res.ok && new URL(e.request.url).origin === location.origin) {
-        const cache = await caches.open(C);
-        cache.put(e.request, res.clone());
-      }
-      return res;
-    } catch (err) {
-      const hit = await caches.match(e.request, { ignoreSearch: true });
-      if (hit) return hit;
-      throw err;
+    const cached = isPage(req)
+      ? await caches.match('./index.html')
+      : await caches.match(req, { ignoreSearch: true });
+    const net = refresh(req, cached);
+    if (cached && isPage(req) && pending && stamp(cached) === pending) pending = null;
+    if (cached) {
+      e.waitUntil(net.catch(() => {}));
+      return cached;
     }
+    return net;
   })());
 });
