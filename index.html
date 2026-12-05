@@ -180,14 +180,14 @@ input.in{background:var(--fill);border:1.5px solid transparent;border-radius:10p
 .fld input.in,.pwrap input.in{font-family:var(--cond);font-size:28px;font-weight:700;height:46px;padding:2px 2px 0;text-align:center;font-variant-numeric:tabular-nums}
 input.in:focus{outline:none;border-color:var(--ink);background:var(--card)}
 input.in::placeholder{color:#9EA3AB}
-.fld input.in::placeholder,.pwrap input.in::placeholder{color:#8A9099;font-family:var(--sans);font-weight:500;font-size:22px}
+.fld input.in::placeholder,.pwrap input.in::placeholder{color:#5B606B;font-family:var(--sans);font-weight:500;font-size:22px}
 .setrow.done .sr-main{background:color-mix(in srgb,var(--pc,#15171C) 7%,#fff)}
 .setrow.done input.in{background:#fff;border-color:transparent}
 .setrow.done input.in:focus{border-color:var(--ink)}
 .x{color:var(--ink3);flex:none;font-size:16px;font-weight:600}
 .pbadge{flex:none;font-size:12px;font-weight:700;color:var(--ink2);background:var(--fill);border-radius:6px;padding:2px 5px}
 .cmp{width:16px;text-align:center;font-size:12px;flex:none;font-weight:700}
-.cmp.up{color:var(--grnD)}.cmp.down{color:#B3261E}.cmp.flat{color:var(--ink3)}
+.cmp.up{color:var(--ink)}.cmp.down{color:var(--ink2)}.cmp.flat{color:var(--ink3)}
 .pwrap{display:flex;align-items:center;gap:5px;flex:1}
 .pwrap .plbl{font-family:var(--cond);font-size:18px;font-weight:800;color:var(--ink2)}
 .pwrap input.in{font-size:24px;height:44px;background:var(--card)}
@@ -496,6 +496,7 @@ function muscleCounts(days){
  return counts;}
 /* ============ charts ============ */
 const AXIS='#8A8F98';
+const axK=v=>Math.abs(v)>=10000?nf1.format(v/1000)+'k':nf0.format(v);
 function niceTicks(min,max,n){
  if(min===max){min-=1;max+=1}
  const span=max-min,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));
@@ -518,7 +519,7 @@ function lineChart(rows,series,opts){
  const X=i=>rows.length===1?(pl+(W-pl-pr)/2):pl+(W-pl-pr)*i/(rows.length-1);
  const Y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
  let g='';ticks.forEach(t=>{const y=Y(t);g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>'+
-  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
+  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):axK(t))+'</text>';});
  let paths='',dots='',area='';
  series.forEach((se,si)=>{
   const pts=[];rows.forEach((r,i)=>{if(r.v[si]!=null)pts.push([X(i),Y(r.v[si]),i])});
@@ -544,7 +545,7 @@ function barChart(rows,color,opts){
  const ticks=niceTicks(0,max*1.08,2);const top=ticks[ticks.length-1];
  const Y=v=>pt+(H-pt-pb)*(1-v/top);
  let g='';ticks.forEach(t=>{const y=Y(t);g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="1"/>'+
-  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):nf0.format(t))+'</text>';});
+  '<text x="'+(pl-7)+'" y="'+(y+3.4).toFixed(1)+'" text-anchor="end" font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="'+AXIS+'">'+(opts.fmt?opts.fmt(t):axK(t))+'</text>';});
  const avail=(W-pl-pr)/rows.length;const bw=Math.min(24,Math.max(5,avail-3));
  let bars='';rows.forEach((r,i)=>{
   const x=pl+avail*i+(avail-bw)/2;const y=Y(r.v||0);const hb=H-pb-y;const rad=Math.min(4,bw/2,Math.max(hb,0.01));
@@ -742,7 +743,7 @@ function cmpArrow(exId,si,set,ctx){
  const prev=prevEntryFor(exId,ctx);if(!prev||!prev.sets[si])return ['flat',''];
  const pv=setVol(prev.sets[si]),cv=setVol(set);
  if(!pv||!cv)return ['flat',''];
- if(cv>pv*1.005)return ['up','▲'];if(cv<pv*0.995)return ['down','▼'];return ['flat',''];}
+ if(cv>pv*1.005)return ['up','▲'];if(cv<pv*0.995)return ['down','▽'];return ['flat',''];}
 function activeGrad(){const a=db.active;if(!a)return 'white';const t=db.templates.find(t=>t.id===a.tplId);return (t&&t.grad)||NAMEGRAD[a.name]||'white';}
 function setRowHtml(ctx,ei,si,set,exId){
  const prev=prevEntryFor(exId,ctx);const ps=prev?prev.sets[si]:null;
@@ -918,7 +919,7 @@ function vProgress(){
  db.sessions.forEach(s=>{const m=monday(s.date);const w=weeks.find(w=>w.key===m);if(w){const v=sessVol(s);w.v+=v;w.n++;const g=gradFor(s);(w.by=w.by||{})[g]=(w.by[g]||0)+v}});
  const wkGr=[...new Set(weeks.flatMap(w=>Object.keys(w.by||{})))];
  h+='<h2>Weekvolume <span class="mini">laatste 8 weken</span></h2><div class="card">'+
-  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v),parts:wkGr.map(g=>({v:(w.by||{})[g]||0,c:PLATE[g]}))})),'#15171C',{fmt:v=>nf0.format(v)})+
+  barChart(weeks.map(w=>({label:w.label,v:Math.round(w.v),parts:wkGr.map(g=>({v:(w.by||{})[g]||0,c:PLATE[g]}))})),'#15171C',{fmt:axK})+
   legend(wkGr.map(g=>({n:TPLNAME[g]||g,c:PLATE[g]})))+'</div>';
  /* cardio */
  const cw=weekMinutes();const cwTot=cw[cw.length-1].v;
@@ -926,7 +927,7 @@ function vProgress(){
  if(db.cardio.length){
   const lastC=[...db.cardio].sort((a,b)=>a.d<b.d?1:-1)[0];
   h+='<div class="row" style="margin-bottom:4px"><span class="soft grow" style="font-size:13px;font-weight:600">Deze week: '+cwTot+' min</span><span class="mono dim" style="font-size:11px">laatst: '+esc(lastC.type)+' · '+daysAgoTxt(lastC.d)+'</span></div>'+
-  barChart(cw.map(w=>({label:w.label,v:w.v})),'#1E9E55',{h:100,fmt:v=>nf0.format(v)});
+  barChart(cw.map(w=>({label:w.label,v:w.v})),'#1E9E55',{h:100,fmt:axK});
  } else h+='<div class="empty">Nog geen cardio gelogd. Doe dat via Vandaag → Cardio.</div>';
  h+='</div>';
  /* per exercise */
@@ -939,6 +940,7 @@ function vProgress(){
  const exId=ui.progressEx;
  if(exId&&db.exercises[exId]){
   const ex=db.exercises[exId];const hist=exHistory(exId);
+  const exC=(()=>{const c={};db.sessions.forEach(ss=>{if(ss.entries.some(e=>e.ex===exId)){const g=gradFor(ss);c[g]=(c[g]||0)+1}});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return PLATE[t?t[0]:'white']})();
   const maxV=hist.reduce((a,x)=>x.vol?Math.max(a,x.vol):a,0);
   const maxW=hist.reduce((a,x)=>x.topW!=null?Math.max(a,x.topW):a,0);
   const lastH=hist[hist.length-1];
@@ -951,8 +953,8 @@ function vProgress(){
   const rows=hist.filter(x=>x.vol||x.topW!=null);
   if(rows.length>=2){
    let prevMax=0;const chartRows=rows.map(x=>{const pr=x.topW!=null&&x.topW>prevMax+0.01&&prevMax>0;if(x.topW!=null)prevMax=Math.max(prevMax,x.topW);return {label:dShort(x.date),v:[x.topW],pr};});
-   h+='<div style="margin-top:14px">'+lineChart(chartRows,[{n:'top gewicht',c:'#15171C'}],{fmt:kg})+legend([{n:'top gewicht (kg)',c:'#15171C'},{n:'○ PR',c:'#D9A406'}])+'</div>';
-   h+='<div style="margin-top:16px">'+barChart(rows.map(x=>({label:dShort(x.date),v:Math.round(x.vol||0)})),'#15171C',{h:110,fmt:v=>nf0.format(v)})+'<div class="legend"><span><span class="ldot" style="background:#15171C"></span>volume per sessie (kg)</span></div></div>';
+   h+='<div style="margin-top:14px">'+lineChart(chartRows,[{n:'top gewicht',c:exC}],{fmt:kg})+legend([{n:'top gewicht (kg)',c:exC},{n:'○ PR',c:'#D9A406'}])+'</div>';
+   h+='<div style="margin-top:16px">'+barChart(rows.map(x=>({label:dShort(x.date),v:Math.round(x.vol||0)})),exC,{h:110,fmt:axK})+'<div class="legend"><span><span class="ldot" style="background:'+exC+'"></span>volume per sessie (kg)</span></div></div>';
   } else h+='<div class="empty">Nog te weinig data voor een grafiek. Log nog een sessie met deze oefening.</div>';
   const list=ui.histAll?hist.slice().reverse():hist.slice(-6).reverse();
   h+='<div style="margin-top:8px">'+list.map(x=>{
@@ -990,7 +992,7 @@ function vBodyCard(){
  if(kc.length>=2){
   const avg7=kc.slice(-7).reduce((a,b)=>a+b.kcal,0)/Math.min(kc.length,7);
   h+='<div style="margin-top:16px"><div class="row"><span class="soft grow" style="font-size:13px;font-weight:600">Calorieën</span><span class="mono dim" style="font-size:11px">Ø laatste 7: '+nf0.format(avg7)+' kcal</span></div>'+
-   barChart(kc.map(b=>({label:dShort(b.d),v:b.kcal})),'#15171C',{h:100,fmt:v=>nf0.format(v)})+'</div>';}
+   barChart(kc.map(b=>({label:dShort(b.d),v:b.kcal})),'#15171C',{h:100,fmt:axK})+'</div>';}
  h+='</div>';return h;}
 /* ============ views: history ============ */
 function vHistory(){
