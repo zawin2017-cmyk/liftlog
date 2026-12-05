@@ -1,0 +1,14 @@
+{
+  "name": "liftlog-tools",
+  "private": true,
+  "type": "module",
+  "description": "Local checks for Liftlog: renders, functional flow, edge cases, icon and splash generation",
+  "scripts": {
+    "test": "node flow.mjs .. && mkdir -p out/edge && node edge.mjs ../index.html out/edge",
+    "shots": "node shoot.mjs ../index.html ./out shot",
+    "assets": "node assets.mjs .."
+  },
+  "devDependencies": {
+    "playwright-core": "1.48.2"
+  }
+}

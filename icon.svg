@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#15171C"/>
+  <circle cx="256" cy="256" r="200" fill="#D7263D"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="5"/>
+  <circle cx="256" cy="256" r="46" fill="#D5D8DD"/>
+  <circle cx="256" cy="256" r="46" fill="none" stroke="#A9AEB6" stroke-width="5"/>
+  <circle cx="256" cy="256" r="21" fill="#15171C"/>
+  <text x="256" y="176" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="92" fill="#FFFFFF">25</text>
+  <text x="256" y="400" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="66" fill="#FFFFFF" letter-spacing="2">KG</text>
+</svg>
